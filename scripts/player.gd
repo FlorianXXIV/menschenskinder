@@ -1,20 +1,20 @@
-extends Node3D
+extends CharacterBody3D
 
 const MOVEMENT_SPEED = 5.0
-const ZOOM = 20.0
+const ZOOM = 15.0
 
-var velocity = Vector3.ZERO
+@onready var focus: Node3D = $Focus
+@onready var camera: Camera3D = $Focus/Camera3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	var direction = Vector3.ZERO
-	var rotation = 0
-	var camera = $Camera3D
+	var rotation_angle = 0
+	var sprint = 1.0
 	if Input.is_action_pressed("move_backward"):
 		direction.z += 1
 	if Input.is_action_pressed("move_forward"):
@@ -23,23 +23,25 @@ func _physics_process(delta: float) -> void:
 		direction.x -= 1
 	if Input.is_action_pressed("move_right"):
 		direction.x += 1
-	
 	if Input.is_action_pressed("move_down"):
-		camera.fov -= ZOOM * delta
+		camera.position.y -= ZOOM * delta
+		camera.position.z -= ZOOM * delta
 	if Input.is_action_pressed("move_up"):
-		camera.fov += ZOOM * delta
-	
+		camera.position.y += ZOOM * delta
+		camera.position.z += ZOOM * delta
 	if Input.is_action_pressed("rotate_left"):
-		rotation += 1
+		rotation_angle += 1
 	if Input.is_action_pressed("rotate_right"):
-		rotation -= 1
+		rotation_angle -= 1
+	if Input.is_physical_key_pressed(KEY_SHIFT):
+		sprint = 2.0
+	camera.position.y = clampf(camera.position.y, Globals.MAX_TERRAIN_HEIGHT, Globals.MAX_TERRAIN_HEIGHT*20)
+	camera.position.z = clampf(camera.position.z, Globals.MAX_TERRAIN_HEIGHT, Globals.MAX_TERRAIN_HEIGHT*20)
 	
-	camera.fov = clampf(camera.fov, 10.0, 120.0)
+	rotate(Vector3.UP, rotation_angle*delta)
 	
-	rotate(Vector3.UP, rotation*delta)
-	
-	
-	
+	camera.look_at(focus.global_position)
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
-		translate(direction * (MOVEMENT_SPEED*(camera.fov/120.0)) * delta)
+		direction = direction * (MOVEMENT_SPEED*(camera.fov/120.0)) * sprint * delta * camera.position.y
+		translate(direction)

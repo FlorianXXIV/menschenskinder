@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c5ak6xc7tkykd"]
+
+[ext_resource type="ArrayMesh" uid="uid://c0rkikhnc35rp" path="res://assets/models/settlement-placeholder.obj" id="1_ckd45"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" unique_id=203771007]
+mesh = ExtResource("1_ckd45")
