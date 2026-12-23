@@ -6,7 +6,9 @@ signal report_income(income)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	if owning_player:
+		var mesh: MeshInstance3D = get_node("MeshInstance3D")
+		mesh.mesh.surface_get_material(0).albedo_color = owning_player.pawn_color
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -25,3 +27,5 @@ func get_conquered(conquerer: Pawn) -> void:
 	owning_player = conquerer
 	disconnect("report_income", old_owner._on_settlement_report_income)
 	connect("report_income", owning_player._on_settlement_report_income)
+	var mesh:MeshInstance3D = get_node("MeshInstance3D")
+	mesh.mesh.surface_get_material(0).albedo_color = owning_player.pawn_color
