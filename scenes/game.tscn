@@ -1,14 +1,36 @@
 [gd_scene format=3 uid="uid://ebcikjrwkwyp"]
 
+[ext_resource type="Script" uid="uid://bckk1c47dtotp" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://rhc6n24okpmc" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://c1pi2a4w83c34" path="res://scenes/board.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://c5ak6xc7tkykd" path="res://scenes/settlement.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://sob8fm5pjwmy" path="res://scripts/player.gd" id="5_iywne"]
 
 [node name="Game" type="Node3D" unique_id=786864744]
+script = ExtResource("1_lnu2h")
 
 [node name="Board" parent="." unique_id=439010607 instance=ExtResource("1_yqjtg")]
 
-[node name="Player" parent="." unique_id=676959759 instance=ExtResource("1_uwrxv")]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1326426154]
 transform = Transform3D(1, 0, 0, 0, 0.7044217, 0.7097818, 0, -0.7097818, 0.7044217, 0, 0, 0)
+
+[node name="Settlements" type="Node" parent="." unique_id=862794798]
+
+[node name="Test_Settlement" parent="Settlements" unique_id=203771007 node_paths=PackedStringArray("owning_player") instance=ExtResource("4_lbhrr")]
+top_level = true
+owning_player = NodePath("")
+
+[node name="Players" type="Node" parent="." unique_id=1911695130]
+
+[node name="Player" parent="Players" unique_id=676959759 instance=ExtResource("1_uwrxv")]
+player_name = "Good Guy"
+
+[node name="Enemy" type="Node" parent="Players" unique_id=847588260]
+script = ExtResource("5_iywne")
+player_name = "Bad Guy"
+metadata/_custom_type_script = "uid://sob8fm5pjwmy"
+
+[connection signal="turn_ended" from="." to="." method="_on_turn_ended"]
+[connection signal="turn_ended" from="." to="Settlements/Test_Settlement" method="_on_game_turn_ended"]
+[connection signal="turn_ended" from="." to="Players/Player" method="_on_turn_ended"]
+[connection signal="report_income" from="Settlements/Test_Settlement" to="Players/Enemy" method="_on_settlement_report_income"]

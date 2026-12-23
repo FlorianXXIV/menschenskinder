@@ -1,29 +1,13 @@
 [gd_scene format=3 uid="uid://c1pi2a4w83c34"]
 
-[ext_resource type="Script" uid="uid://dq3anx0y0dvnb" path="res://scripts/terrain.gd" id="1_bw3vb"]
-[ext_resource type="Shader" uid="uid://df1mm0nbx2hrs" path="res://scenes/board.gdshader" id="2_tx6nw"]
-[ext_resource type="Texture2D" uid="uid://dk7cu5xy5jeou" path="res://assets/models/test-heightmap.exr" id="3_nglv8"]
+[ext_resource type="Terrain3DMaterial" uid="uid://dbabmku4iyadr" path="res://assets/terrain/test-map/test_terrain_3d_material.tres" id="1_tx6nw"]
+[ext_resource type="Terrain3DAssets" uid="uid://cxmi1thkwkgus" path="res://assets/terrain/test-map/test_terrain_3d_assets.tres" id="2_nglv8"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fv4ni"]
-render_priority = 0
-shader = ExtResource("2_tx6nw")
-shader_parameter/noise = ExtResource("3_nglv8")
-shader_parameter/height_scale = 1.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_3vyb7"]
-lightmap_size_hint = Vector2i(12, 12)
-material = SubResource("ShaderMaterial_fv4ni")
-subdivide_width = 128
-subdivide_depth = 128
-
-[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_ckd45"]
-
-[node name="Board" type="StaticBody3D" unique_id=439010607]
-script = ExtResource("1_bw3vb")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=204193480]
-mesh = SubResource("PlaneMesh_3vyb7")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=337100761]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-shape = SubResource("HeightMapShape3D_ckd45")
+[node name="Terrain3D" type="Terrain3D" unique_id=1647504636]
+data_directory = "res://assets/terrain/test-map"
+material = ExtResource("1_tx6nw")
+assets = ExtResource("2_nglv8")
+displacement_sharpness = 0.5
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true

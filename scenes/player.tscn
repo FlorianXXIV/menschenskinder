@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://rhc6n24okpmc"]
 
-[ext_resource type="Script" uid="uid://gpg6kud7k85l" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://sob8fm5pjwmy" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://gpg6kud7k85l" path="res://scripts/player_movement.gd" id="2_g2els"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_3vyb7"]
-
-[node name="Player" type="CharacterBody3D" unique_id=1569913558]
+[node name="Player" type="Node" unique_id=167757306]
 script = ExtResource("1_3vyb7")
+metadata/_custom_type_script = "uid://sob8fm5pjwmy"
 
-[node name="Focus" type="CollisionShape3D" parent="." unique_id=2090774280]
-shape = SubResource("SphereShape3D_3vyb7")
+[node name="Movement" type="Node3D" parent="." unique_id=155489573]
+script = ExtResource("2_g2els")
 
-[node name="Camera3D" type="Camera3D" parent="Focus" unique_id=378101206]
+[node name="Focus" type="Node3D" parent="Movement" unique_id=91826368]
+
+[node name="Camera3D" type="Camera3D" parent="Movement/Focus" unique_id=378101206]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 2, 2)
 current = true

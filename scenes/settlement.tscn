@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://c5ak6xc7tkykd"]
 
 [ext_resource type="ArrayMesh" uid="uid://c0rkikhnc35rp" path="res://assets/models/settlement-placeholder.obj" id="1_ckd45"]
+[ext_resource type="Script" uid="uid://bvq24hpgl2jjv" path="res://scripts/settlement.gd" id="2_w8r1k"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" unique_id=203771007]
+[node name="MeshInstance3D" type="Node" unique_id=233638915]
+script = ExtResource("2_w8r1k")
+metadata/_custom_type_script = "uid://bvq24hpgl2jjv"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=512524332]
 mesh = ExtResource("1_ckd45")
