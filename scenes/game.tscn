@@ -16,8 +16,7 @@ transform = Transform3D(1, 0, 0, 0, 0.7044217, 0.7097818, 0, -0.7097818, 0.70442
 
 [node name="Settlements" type="Node" parent="." unique_id=862794798]
 
-[node name="Test_Settlement" parent="Settlements" unique_id=203771007 node_paths=PackedStringArray("owning_player") instance=ExtResource("4_lbhrr")]
-owning_player = NodePath("../../Players/Enemy")
+[node name="Test_Settlement" parent="Settlements" unique_id=203771007 instance=ExtResource("4_lbhrr")]
 
 [node name="Players" type="Node" parent="." unique_id=1911695130]
 
@@ -25,7 +24,7 @@ owning_player = NodePath("../../Players/Enemy")
 player_name = "Good Guy"
 pawn_color = Color(0.34151787, 0, 0.071554124, 1)
 
-[node name="Enemy" type="Node" parent="Players" unique_id=847588260]
+[node name="Enemy" type="Node3D" parent="Players" unique_id=104854620]
 script = ExtResource("5_iywne")
 player_name = "Bad Guy"
 pawn_color = Color(0.015449687, 0.30366546, 0.72767854, 1)

@@ -20,7 +20,7 @@ func get_income() -> int:
 
 
 func _on_game_turn_ended() -> void:
-	report_income.emit(1) # Replace with function body.
+	report_income.emit(1)
 
 func get_conquered(conquerer: Pawn) -> void:
 	var old_owner = owning_player

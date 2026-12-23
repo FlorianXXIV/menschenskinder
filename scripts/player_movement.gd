@@ -27,10 +27,10 @@ func player_movement(delta: float) -> void:
 	if Input.is_action_pressed("move_right"):
 		direction.x += 1
 	if Input.is_action_pressed("move_down"):
-		camera.position.y -= ZOOM * delta
+		camera.position.y -= ZOOM * delta * 2
 		camera.position.z -= ZOOM * delta
 	if Input.is_action_pressed("move_up"):
-		camera.position.y += ZOOM * delta
+		camera.position.y += ZOOM * delta * 2
 		camera.position.z += ZOOM * delta
 	if Input.is_action_pressed("rotate_left"):
 		rotation_angle += 1
@@ -38,8 +38,8 @@ func player_movement(delta: float) -> void:
 		rotation_angle -= 1
 	if Input.is_physical_key_pressed(KEY_SHIFT):
 		sprint = 2.0
-	camera.position.y = clampf(camera.position.y, Globals.MAX_TERRAIN_HEIGHT, Globals.MAX_TERRAIN_HEIGHT*20)
-	camera.position.z = clampf(camera.position.z, Globals.MAX_TERRAIN_HEIGHT, Globals.MAX_TERRAIN_HEIGHT*20)
+	camera.position.y = clampf(camera.position.y, Globals.MAX_TERRAIN_HEIGHT, Globals.MAX_TERRAIN_HEIGHT*10*2)
+	camera.position.z = clampf(camera.position.z, Globals.MAX_TERRAIN_HEIGHT*2, Globals.MAX_TERRAIN_HEIGHT*10)
 	
 	rotate(Vector3.UP, rotation_angle*delta)
 	
