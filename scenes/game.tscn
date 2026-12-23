@@ -16,7 +16,8 @@ transform = Transform3D(1, 0, 0, 0, 0.7044217, 0.7097818, 0, -0.7097818, 0.70442
 
 [node name="Settlements" type="Node" parent="." unique_id=862794798]
 
-[node name="Test_Settlement" parent="Settlements" unique_id=203771007 instance=ExtResource("4_lbhrr")]
+[node name="Test_Settlement" parent="Settlements" unique_id=203771007 node_paths=PackedStringArray("owning_player") instance=ExtResource("4_lbhrr")]
+owning_player = NodePath("../../Players/Enemy")
 
 [node name="Players" type="Node" parent="." unique_id=1911695130]
 
@@ -33,4 +34,5 @@ metadata/_custom_type_script = "uid://sob8fm5pjwmy"
 [connection signal="turn_ended" from="." to="." method="_on_turn_ended"]
 [connection signal="turn_ended" from="." to="Settlements/Test_Settlement" method="_on_game_turn_ended"]
 [connection signal="turn_ended" from="." to="Players/Player" method="_on_turn_ended"]
+[connection signal="turn_ended" from="." to="Players/Enemy" method="_on_turn_ended"]
 [connection signal="report_income" from="Settlements/Test_Settlement" to="Players/Enemy" method="_on_settlement_report_income"]
